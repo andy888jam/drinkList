@@ -17,7 +17,7 @@ export class OrderEffects {
       ofType(init),
       //
       switchMap(() => {
-        const storedOrders = localStorage.getItem('count');
+        const storedOrders = localStorage.getItem('orders');
         if (storedOrders) {
           const orders: Order[] = JSON.parse(storedOrders);
           // of is used to turn value into observable
@@ -42,8 +42,8 @@ export class OrderEffects {
         withLatestFrom(this.store.select(selectOrder)),
         // tap operator: can register a function that will be executed that does not then not yield a new value/observable once it's done
         tap(([action, counter]) => {
-          console.log(action, counter);
-          localStorage.setItem('count', counter.toString());
+          console.log("test", counter);
+          localStorage.setItem('orders', JSON.stringify(counter));
         })
       ),
     { dispatch: false }

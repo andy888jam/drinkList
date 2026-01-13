@@ -1,84 +1,134 @@
 <div class="d-flex justify-content-end mt-2">
-    <button class="btn btn-secondary" (click)="addDrink()"> + </button>
+  <button class="btn btn-secondary" (click)="addDrink()">+</button>
 </div>
-@if(orders.length !== 0) {
-<table class="table table-striped ">
-    <thead>
-        <tr style="width: 250px;">
-            <th>No.</th>
-            <th style="width: 250px;">Customer Name</th>
-            <th>Drink Type</th>
-            <th>Ice</th>
-            <th>Sugar</th>
-            <th>Size</th>
-            <th>Price</th>
-            <th class="text-center">Save</th>
-            <th class="text-center">Remove</th>
-        </tr>
-    </thead>
-    <tbody>
-        @for (order of orders; track order.id; let i = $index) {
-        <tr>
-            <td>{{i + 1}}</td>
-            <td style="width: 250px;">
-                <div class="input-group" [ngClass]="{'has-validation': order.invalid}">
-                    <input type="text" name="customer" id="customer" class="form-control"
-                        [ngClass]="{'is-invalid': order.invalid}" [(ngModel)]="order.customerName">
-                    <div class="invalid-feedback">
-                        Customer name is required!
-                    </div>
-                </div>
-            </td>
-            <td><select name="drinks" id="drinks" class="form-select" [(ngModel)]="order.drinkType"
-                    (ngModelChange)="onDrinkChange(order)">
-                    <option value="" selected disabled>Choose drink</option>
-                    <option value="margarita">Margarita</option>
-                    <option value="martini">Martini</option>
-                    <option value="screwdriver">Screwdriver</option>
-                    <option value="mojito">Mojito</option>
-                </select>
-            </td>
-            <td>
-                <app-dropdown title="ice" [options]="order.iceOptions" (selectionChange)="order.ice = $event" />
-            </td>
-            <td>
-                <app-dropdown title="sugar" [options]="order.sugarOptions" (selectionChange)="order.sugar = $event" />
-            </td>
-            <td class="d-flex flex-column">
-                <div class="d-flex align-items-center">
-                    <input type="radio" [id]="'large' + order.id" [name]="'size'+ order.id" value="l"
-                        [(ngModel)]="order.size" (ngModelChange)="calculatePrice(order)" />
-                    <label [for]="'large' + order.id">large</label>
-                </div>
-                <div class="d-flex align-items-center">
-                    <input type="radio" [id]="'medium' + order.id" [name]="'size'+ order.id" value="m"
-                        [(ngModel)]="order.size" (ngModelChange)="calculatePrice(order)" />
-                    <label [for]="'medium' + order.id">medium</label>
-                </div>
-                <div class="d-flex align-items-center">
-                    <input type="radio" [id]="'small' + order.id" [name]="'size'+ order.id" value="s"
-                        [(ngModel)]="order.size" (ngModelChange)="calculatePrice(order)" />
-                    <label [for]="'small' + order.id">small</label>
-                </div>
-            </td>
-            <td>
-                <div class="input-group">
-                    <input type="text" name="price" id="price" class="form-control" [value]="order.price" disabled>
-                </div>
-            </td>
-            <td class="icon-cell">
-                <button class="btn" (click)="checkName(order)"><i class="fa fa-floppy-o"></i></button>
-            </td>
-            <td class="icon-cell">
-                <button class="btn" (click)="deleteDrink(order.id)"><i class="fa  fa-times"></i></button>
-            </td>
-        </tr>
-        }
-    </tbody>
+@if (orders$ | async; as orders) { @if(orders.length !== 0) {
+<table class="table table-striped">
+  <thead>
+    <tr style="width: 250px">
+      <th>No.</th>
+      <th style="width: 250px">Customer Name</th>
+      <th>Drink Type</th>
+      <th>Ice</th>
+      <th>Sugar</th>
+      <th>Size</th>
+      <th>Price</th>
+      <th class="text-center">Save</th>
+      <th class="text-center">Remove</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (order of orders; track order.id; let i = $index) {
+    <tr>
+      <td>{{ i + 1 }}</td>
+      <td style="width: 250px">
+        <div
+          class="input-group"
+          [ngClass]="{ 'has-validation': order.invalid }"
+        >
+          <input
+            type="text"
+            name="customer"
+            id="customer"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': order.invalid }"
+            [ngModel]="order.customerName"
+          />
+          <div class="invalid-feedback">Customer name is required!</div>
+        </div>
+      </td>
+      <td>
+        <select
+          name="drinks"
+          id="drinks"
+          class="form-select"
+          [ngModel]="order.drinkType"
+          (ngModelChange)="onDrinkChange(order)"
+        >
+          <option value="" selected disabled>Choose drink</option>
+          <option value="margarita">Margarita</option>
+          <option value="martini">Martini</option>
+          <option value="screwdriver">Screwdriver</option>
+          <option value="mojito">Mojito</option>
+        </select>
+      </td>
+      <td>
+        <app-dropdown
+          title="ice"
+          [options]="order.iceOptions"
+          (selectionChange)="order.ice = $event"
+        />
+      </td>
+      <td>
+        <app-dropdown
+          title="sugar"
+          [options]="order.sugarOptions"
+          (selectionChange)="order.sugar = $event"
+        />
+      </td>
+      <td class="d-flex flex-column">
+        <div class="d-flex align-items-center">
+          <input
+            type="radio"
+            [id]="'large' + order.id"
+            [name]="'size' + order.id"
+            value="l"
+            [(ngModel)]="order.size"
+            (ngModelChange)="calculatePrice(order)"
+          />
+          <label [for]="'large' + order.id">large</label>
+        </div>
+        <div class="d-flex align-items-center">
+          <input
+            type="radio"
+            [id]="'medium' + order.id"
+            [name]="'size' + order.id"
+            value="m"
+            [(ngModel)]="order.size"
+            (ngModelChange)="calculatePrice(order)"
+          />
+          <label [for]="'medium' + order.id">medium</label>
+        </div>
+        <div class="d-flex align-items-center">
+          <input
+            type="radio"
+            [id]="'small' + order.id"
+            [name]="'size' + order.id"
+            value="s"
+            [(ngModel)]="order.size"
+            (ngModelChange)="calculatePrice(order)"
+          />
+          <label [for]="'small' + order.id">small</label>
+        </div>
+      </td>
+      <td>
+        <div class="input-group">
+          <input
+            type="text"
+            name="price"
+            id="price"
+            class="form-control"
+            [value]="order.price"
+            disabled
+          />
+        </div>
+      </td>
+      <td class="icon-cell">
+        <button class="btn" (click)="checkName(order)">
+          <i class="fa fa-floppy-o"></i>
+        </button>
+      </td>
+      <td class="icon-cell">
+        <button class="btn" (click)="deleteDrink(order.id)">
+          <i class="fa fa-times"></i>
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
 </table>
 <div class="total d-flex justify-content-end mt-2">
-    <span>Total Price: {{totalPrice$ | async}}</span>
+  <span>Total Price: {{ totalPrice$ | async }}</span>
 </div>
 } @else {
 <p class="text-center my-3">Click "+" to order a drink!</p>
-}
+} }

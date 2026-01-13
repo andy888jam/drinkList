@@ -10,4 +10,4 @@ import { OrderEffects } from './app/store/order.effects';
 bootstrapApplication(AppComponent, {
     providers: [provideStore({ order: ordersReducer }), provideEffects([OrderEffects])]
 })
-  .catch((err) => console.error(err));
+    .catch((err) => console.error(err));

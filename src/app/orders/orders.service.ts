@@ -57,26 +57,9 @@ export class DrinksService {
         }
     }
 
-    // use RxJS to calculate total price
-    ordersSubject = new BehaviorSubject<Order[]>([]);
-    orders$ = this.ordersSubject.asObservable();
-    totalPrice$ = this.orders$.pipe(
-        map(orders => {
-            return orders.reduce((sum, order) => {
-                const p = parseFloat(order.price);
-                return sum + (isNaN(p) ? 0 : p);
-            }, 0);
-        })
-    );
-
-    // trigger the sum up action
-    updateOrders(orders: Order[]) {
-        this.ordersSubject.next([...orders]);
-    }
-
-
     // get the ice/sugar by drink type
     getOptions(drinkType: DrinkType): DrinkOptions {
+        console.log(drinkType)
         return this.optionMap[drinkType]
     }
 

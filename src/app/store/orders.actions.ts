@@ -11,9 +11,9 @@ export const set = createAction('[Order] Set', props<{ orders: Order[] }>());
 
 export const saveOrder = createAction(
   '[Order] Save',
-  props<{ orders: Order[] }>()
+  props<{ order: Order }>()
 );
 export const deleteOrder = createAction(
   '[Order] Delete',
-  props<{ orders: Order[] }>()
+  props<{ orderId: number }>()
 );
